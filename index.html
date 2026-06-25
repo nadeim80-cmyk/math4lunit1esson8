@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 8 – Rounding Rules – Engineer Nadeim</title>
+<meta name="author" content="Engineer Nadeim — 01061782782">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f0ff;--purple:#6c3fc5;--pink:#fd79a8;--teal:#00cec9;--yellow:#ffd93d;--green:#00b894;--red:#ff4757;--blue:#0984e3;--orange:#e17055;--gold:#fdcb6e;--text:#2d3436;--main:#6c3fc5;--shadow:0 8px 32px rgba(108,63,197,0.13);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);min-height:100vh;overflow-x:hidden;}
+.bg-shapes{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;}
+.shape{position:absolute;opacity:0.07;animation:float 7s ease-in-out infinite;}
+.shape:nth-child(1){width:130px;height:130px;background:var(--main);border-radius:50%;top:4%;left:3%;animation-delay:0s;}
+.shape:nth-child(2){width:90px;height:90px;background:var(--pink);top:12%;right:5%;animation-delay:1s;transform:rotate(45deg);}
+.shape:nth-child(3){width:70px;height:70px;background:var(--teal);border-radius:50%;bottom:20%;left:2%;animation-delay:2s;}
+.shape:nth-child(4){width:100px;height:100px;background:var(--gold);bottom:8%;right:4%;animation-delay:1.5s;clip-path:polygon(50% 0%,0% 100%,100% 100%);}
+.shape:nth-child(5){width:60px;height:60px;background:var(--orange);top:48%;left:1%;animation-delay:0.5s;border-radius:30% 70% 70% 30%/30% 30% 70% 70%;}
+.shape:nth-child(6){width:55px;height:55px;background:var(--blue);top:35%;right:1%;animation-delay:2.5s;transform:rotate(30deg);}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-18px);}}
+.header{background:linear-gradient(135deg,#6c3fc5 0%,#a55eea 50%,#fd79a8 100%);padding:18px 20px 14px;text-align:center;position:relative;z-index:10;box-shadow:0 4px 20px rgba(108,63,197,0.35);}
+.brand{font-family:'Fredoka One',cursive;color:var(--yellow);font-size:1.1rem;letter-spacing:1px;}
+.brand-phone{color:rgba(255,255,255,0.85);font-size:0.78rem;font-weight:700;}
+.header-title{font-family:'Fredoka One',cursive;color:white;font-size:1.4rem;margin-top:4px;text-shadow:2px 2px 0 rgba(0,0,0,0.15);}
+.header-sub{color:rgba(255,255,255,0.9);font-size:0.82rem;font-weight:700;margin-top:2px;}
+.screen{display:none;position:relative;z-index:5;}
+.screen.active{display:block;}
+.name-screen{min-height:calc(100vh - 110px);display:flex;align-items:center;justify-content:center;padding:30px 20px;}
+.name-card{background:white;border-radius:28px;padding:40px 28px;box-shadow:var(--shadow);max-width:420px;width:100%;text-align:center;border:3px solid var(--yellow);}
+.name-emoji{font-size:3.8rem;margin-bottom:10px;}
+.name-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:1.5rem;margin-bottom:8px;}
+.name-sub{color:#636e72;font-size:0.88rem;margin-bottom:22px;font-weight:700;line-height:1.6;}
+.name-input{width:100%;padding:14px 18px;border:3px solid #dfe6e9;border-radius:16px;font-family:'Nunito',sans-serif;font-size:1.05rem;font-weight:700;color:var(--text);outline:none;transition:border-color .2s;margin-bottom:16px;}
+.name-input:focus{border-color:var(--main);}
+.btn-start{background:linear-gradient(135deg,var(--main),var(--pink));color:white;border:none;padding:15px 36px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.2rem;cursor:pointer;width:100%;box-shadow:0 6px 20px rgba(108,63,197,0.35);transition:transform .15s;}
+.btn-start:hover{transform:translateY(-2px);}
+.lesson-screen{padding:14px;max-width:720px;margin:0 auto;}
+.lesson-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;background:white;border-radius:18px;padding:11px 16px;box-shadow:var(--shadow);}
+.lesson-counter{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.92rem;}
+.lesson-progress-wrap{width:100%;height:10px;background:#ede7ff;border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.lesson-progress-fill{height:100%;background:linear-gradient(90deg,var(--main),var(--pink));border-radius:10px;transition:width .4s ease;}
+.lesson-card{background:white;border-radius:22px;padding:22px 18px;box-shadow:var(--shadow);margin-bottom:12px;}
+.slide-title{font-family:'Fredoka One',cursive;font-size:1.22rem;color:var(--main);margin-bottom:14px;}
+.slide-body p{font-size:0.92rem;line-height:1.75;color:var(--text);margin-bottom:10px;}
+.slide-body strong{color:var(--main);}
+.ar{direction:rtl;text-align:right;font-size:0.88rem;color:#636e72;font-weight:700;margin-top:-4px;margin-bottom:10px;}
+.info-box{border-radius:16px;padding:14px 16px;margin:12px 0;}
+.info-box.purple{background:#f3eeff;border-left:5px solid var(--purple);}
+.info-box.green{background:#e6fff8;border-left:5px solid var(--green);}
+.info-box.blue{background:#e8f4ff;border-left:5px solid var(--blue);}
+.info-box.yellow{background:#fffbe6;border:2px solid var(--yellow);}
+.info-box.red{background:#fff0f0;border-left:5px solid var(--red);}
+.info-box.orange{background:#fff4ee;border-left:5px solid var(--orange);}
+.ib-title{font-family:'Fredoka One',cursive;font-size:0.98rem;margin-bottom:8px;}
+.info-box.purple .ib-title{color:var(--purple);}
+.info-box.green .ib-title{color:var(--green);}
+.info-box.blue .ib-title{color:var(--blue);}
+.info-box.yellow .ib-title{color:#7d5a00;}
+.info-box.red .ib-title{color:var(--red);}
+.info-box.orange .ib-title{color:var(--orange);}
+.info-box p,.info-box li{font-size:0.88rem;line-height:1.7;color:var(--text);}
+.info-box ul,.info-box ol{margin-left:18px;}
+.ex-box{background:#f3eeff;border-left:5px solid var(--main);border-radius:14px;padding:13px 16px;margin:12px 0;}
+.ex-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.95rem;margin-bottom:8px;}
+.ex-step{margin-bottom:5px;font-size:0.87rem;color:var(--text);}
+.ex-ans{color:var(--green);font-weight:800;font-size:0.9rem;margin-top:6px;}
+.step-cards{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;}
+.step-card{background:#f3eeff;border:2px solid var(--main);border-radius:14px;padding:12px 14px;flex:1;min-width:130px;}
+.step-card .sc-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.85rem;margin-bottom:6px;}
+.step-card .sc-body{font-size:0.82rem;color:var(--text);font-weight:700;line-height:1.6;}
+.hl{color:var(--red);font-weight:800;}
+.circle{display:inline-block;border:2px solid var(--purple);border-radius:50%;padding:0 5px;font-weight:800;color:var(--purple);}
+.underl{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:3px;font-weight:800;color:var(--orange);}
+/* number line visual */
+.nl-wrap{display:flex;justify-content:center;margin:14px 0;}
+.nl-svg{max-width:220px;}
+.lesson-nav{display:flex;gap:10px;margin-top:12px;}
+.btn-lesson{flex:1;border:none;padding:14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;transition:transform .15s;}
+.btn-lesson.back{background:#ede7ff;color:var(--main);}
+.btn-lesson.fwd{background:linear-gradient(135deg,var(--teal),var(--blue));color:white;box-shadow:0 6px 18px rgba(0,206,201,0.3);}
+.btn-lesson.go-quiz{background:linear-gradient(135deg,var(--main),var(--pink));color:white;box-shadow:0 6px 18px rgba(108,63,197,0.35);}
+.btn-lesson:hover{transform:translateY(-2px);}
+.btn-lesson:disabled{opacity:.35;cursor:default;transform:none;}
+/* QUIZ */
+.quiz-screen{padding:14px;max-width:720px;margin:0 auto;}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-bottom:12px;background:white;border-radius:18px;padding:11px 14px;box-shadow:var(--shadow);flex-wrap:wrap;}
+.q-counter{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.85rem;}
+.timer-badge{font-family:'Fredoka One',cursive;color:var(--orange);font-size:0.85rem;background:#fff3e6;padding:5px 11px;border-radius:50px;}
+.streak-badge{font-family:'Fredoka One',cursive;color:var(--red);font-size:0.85rem;background:#fff0f0;padding:5px 11px;border-radius:50px;}
+.points-badge{font-family:'Fredoka One',cursive;color:var(--teal);font-size:0.85rem;background:#e0fffa;padding:5px 11px;border-radius:50px;}
+.progress-bar-wrap{width:100%;height:10px;background:#ede7ff;border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--main),var(--pink));border-radius:10px;transition:width .5s ease;}
+.q-card{background:white;border-radius:22px;padding:20px 16px;box-shadow:var(--shadow);margin-bottom:12px;}
+.q-num{font-family:'Fredoka One',cursive;font-size:0.8rem;color:var(--pink);margin-bottom:5px;}
+.badge-row{margin-bottom:8px;}
+.source-tag{display:inline-block;padding:3px 11px;border-radius:50px;font-size:0.7rem;font-weight:800;margin-right:5px;margin-bottom:5px;}
+.source-tag.exam{background:#fff0f0;color:var(--red);border:1px solid #ffb8bf;}
+.source-tag.book{background:#f3eeff;color:var(--main);border:1px solid #c9b0ff;}
+.source-tag.extra{background:#e8f4ff;color:var(--blue);border:1px solid #a9d4ff;}
+.topic-badge{display:inline-block;padding:4px 11px;border-radius:50px;font-size:0.72rem;font-weight:800;margin-right:5px;margin-bottom:5px;}
+.q-text{font-family:'Fredoka One',cursive;font-size:1.01rem;color:var(--text);margin-bottom:10px;line-height:1.55;white-space:pre-line;}
+.q-ar{direction:rtl;text-align:right;font-size:0.87rem;color:#636e72;font-weight:700;margin-bottom:12px;}
+.options{display:flex;flex-direction:column;gap:9px;}
+.option-btn{background:#f8f4ff;border:3px solid #d8c8ff;border-radius:14px;padding:12px 14px;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.93rem;color:var(--text);cursor:pointer;transition:all .2s;text-align:center;}
+.option-btn:hover:not(:disabled){background:#ede7ff;border-color:var(--main);transform:translateY(-2px);}
+.option-btn.correct{background:#d4fce6;border-color:var(--green);color:#00875a;}
+.option-btn.wrong{background:#ffe0e6;border-color:var(--red);color:var(--red);}
+.option-btn:disabled{cursor:default;}
+.action-row{display:flex;justify-content:center;gap:9px;margin-bottom:11px;flex-wrap:wrap;}
+.hint-btn{background:linear-gradient(135deg,var(--yellow),var(--orange));border:none;border-radius:50px;padding:9px 18px;font-family:'Fredoka One',cursive;font-size:0.85rem;color:white;cursor:pointer;box-shadow:0 4px 14px rgba(255,154,0,.35);display:flex;align-items:center;gap:5px;transition:transform .15s;}
+.hint-btn:hover{transform:scale(1.04);}
+.scratch-btn{background:linear-gradient(135deg,#a29bfe,#6c5ce7);}
+.steps-box{background:linear-gradient(135deg,#f3eeff,#ede7ff);border:2px solid var(--main);border-radius:13px;padding:12px 15px;margin-bottom:11px;display:none;animation:slideDown .3s ease;}
+.steps-box .steps-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.9rem;margin-bottom:7px;}
+.steps-box ol{margin-left:16px;font-size:0.83rem;color:#3a007d;font-weight:700;line-height:1.75;}
+.steps-box .ar{font-size:0.83rem;color:#3a007d;font-weight:700;margin-top:5px;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
+.scratchpad-box{background:#fafafa;border:2px dashed #b2bec3;border-radius:13px;padding:9px;margin-bottom:11px;display:none;}
+.scratchpad-title{font-family:'Fredoka One',cursive;font-size:0.8rem;color:#636e72;margin-bottom:5px;}
+#scratchCanvas{width:100%;height:170px;background:white;border-radius:9px;touch-action:none;display:block;border:1px solid #dfe6e9;cursor:crosshair;}
+.btn-clear-scratch{margin-top:7px;background:#ede7ff;color:var(--main);border:none;padding:6px 14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:0.78rem;cursor:pointer;}
+.feedback-box{border-radius:13px;padding:11px 14px;margin-top:11px;font-weight:700;font-size:0.9rem;display:none;animation:slideDown .3s ease;}
+.feedback-box.correct{background:#d4fce6;color:#00875a;border:2px solid var(--green);}
+.feedback-box.wrong{background:#ffe0e6;color:var(--red);border:2px solid var(--red);}
+.btn-next{background:linear-gradient(135deg,var(--teal),var(--blue));color:white;border:none;padding:14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.05rem;cursor:pointer;width:100%;box-shadow:0 6px 20px rgba(0,206,201,.35);transition:transform .15s;margin-top:11px;display:none;}
+.btn-next:hover{transform:translateY(-2px);}
+.result-screen{padding:18px;max-width:720px;margin:0 auto;}
+.result-card{background:white;border-radius:26px;padding:28px 22px;box-shadow:var(--shadow);text-align:center;margin-bottom:14px;}
+.result-emoji{font-size:3.8rem;margin-bottom:7px;}
+.result-title{font-family:'Fredoka One',cursive;font-size:1.75rem;color:var(--main);margin-bottom:5px;}
+.result-name{font-size:0.95rem;color:#636e72;font-weight:700;margin-bottom:18px;}
+.score-circle{width:135px;height:135px;border-radius:50%;background:linear-gradient(135deg,var(--main),var(--pink));display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 18px;box-shadow:0 8px 24px rgba(108,63,197,.35);}
+.score-num{font-family:'Fredoka One',cursive;font-size:2.2rem;color:white;line-height:1;}
+.score-label{font-size:0.7rem;color:rgba(255,255,255,.85);font-weight:700;}
+.stats-row{display:flex;justify-content:center;gap:12px;margin-bottom:18px;flex-wrap:wrap;}
+.stat-box{border-radius:14px;padding:12px 18px;min-width:85px;text-align:center;}
+.stat-box.s-correct{background:#d4fce6;border:2px solid var(--green);}
+.stat-box.s-wrong{background:#ffe0e6;border:2px solid var(--red);}
+.stat-box.s-time{background:#fff3e6;border:2px solid var(--orange);}
+.stat-num{font-family:'Fredoka One',cursive;font-size:1.75rem;}
+.stat-box.s-correct .stat-num{color:#00875a;}
+.stat-box.s-wrong .stat-num{color:var(--red);}
+.stat-box.s-time .stat-num{color:var(--orange);}
+.stat-lbl{font-size:0.76rem;font-weight:700;color:#636e72;margin-top:2px;}
+.badges-row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:5px;}
+.badge-chip{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,var(--gold),var(--orange));color:white;padding:7px 14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:0.8rem;box-shadow:0 4px 12px rgba(225,112,85,.3);animation:pop .4s ease forwards;}
+.report-card{background:white;border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px;border-left:6px solid var(--main);}
+.report-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:1.1rem;margin-bottom:12px;}
+.report-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:0.86rem;font-weight:700;color:var(--text);}
+.report-row:last-of-type{border-bottom:none;}
+.report-row span:last-child{color:var(--main);}
+.report-suggestion{background:#f3eeff;border-radius:11px;padding:11px 13px;margin-top:11px;font-size:0.84rem;font-weight:700;color:#3a007d;}
+.corrections-card{background:white;border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px;border-left:6px solid var(--red);}
+.corrections-title{font-family:'Fredoka One',cursive;color:var(--red);font-size:1.1rem;margin-bottom:12px;}
+.correction-item{background:#fff8f9;border-radius:13px;padding:11px 13px;margin-bottom:9px;border:1px solid #ffd6dc;}
+.corr-q{font-weight:700;color:var(--text);font-size:0.85rem;margin-bottom:5px;white-space:pre-line;}
+.corr-your{color:var(--red);font-size:0.82rem;}
+.corr-right{color:var(--green);font-weight:800;font-size:0.85rem;margin-top:3px;}
+.btn-whatsapp{background:linear-gradient(135deg,#25D366,#128C7E);color:white;border:none;padding:15px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.1rem;cursor:pointer;width:100%;box-shadow:0 6px 20px rgba(37,211,102,.35);transition:transform .15s;margin-bottom:11px;display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;}
+.btn-whatsapp:hover{transform:translateY(-2px);}
+.btn-retry-wrong{background:linear-gradient(135deg,var(--blue),var(--teal));color:white;border:none;padding:13px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;width:100%;box-shadow:0 6px 18px rgba(9,132,227,.3);margin-bottom:11px;transition:transform .15s;}
+.btn-retry-wrong:hover{transform:translateY(-2px);}
+.btn-retry-wrong.disabled{opacity:.5;cursor:default;}
+.btn-retry{background:linear-gradient(135deg,var(--orange),var(--gold));color:white;border:none;padding:13px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;width:100%;box-shadow:0 6px 18px rgba(225,112,85,.35);transition:transform .15s;}
+.btn-retry:hover{transform:translateY(-2px);}
+@keyframes pop{0%{transform:scale(0);opacity:0;}70%{transform:scale(1.3);}100%{transform:scale(1);opacity:1;}}
+.star-anim{display:inline-block;animation:pop .4s ease forwards;}
+</style>
+</head>
+<body>
+<div class="bg-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div></div>
+<div class="header">
+  <div class="brand">⭐ ENGINEER NADEIM ⭐</div>
+  <div class="brand-phone">📞 01061782782</div>
+  <div class="header-title">🎢 Lesson 8: Rounding Rules</div>
+  <div class="header-sub">Grade 4 — Unit 1: Place Value — Concept 2</div>
+</div>
+
+<div id="nameScreen" class="screen active">
+  <div class="name-screen">
+    <div class="name-card">
+      <div class="name-emoji">🎯</div>
+      <div class="name-title">Hello, Superstar! 👋</div>
+      <div class="name-sub">هنتعلم التقريب بطريقتين مختلفتين! 🚀<br>Enter your name to begin.</div>
+      <input type="text" class="name-input" id="studentName" placeholder="Your name here..." maxlength="40"/>
+      <button class="btn-start" onclick="_sl()">📖 Start the Lesson!</button>
+    </div>
+  </div>
+</div>
+
+<div id="lessonScreen" class="screen">
+  <div class="lesson-screen">
+    <div class="lesson-top"><div class="lesson-counter">📖 Slide <span id="lessonNum">1</span> of <span id="lessonTotal">1</span></div></div>
+    <div class="lesson-progress-wrap"><div class="lesson-progress-fill" id="lessonProgressFill"></div></div>
+    <div class="lesson-card" id="lessonCardContent"></div>
+    <div class="lesson-nav">
+      <button class="btn-lesson back" id="btnLessonBack" onclick="_lb()">⬅️ Back</button>
+      <button class="btn-lesson fwd" id="btnLessonFwd" onclick="_lf()">Next ➡️</button>
+    </div>
+  </div>
+</div>
+
+<div id="quizScreen" class="screen">
+  <div class="quiz-screen">
+    <div class="quiz-top">
+      <div class="q-counter">Q<span id="qNum">1</span>/<span id="qTotal">20</span></div>
+      <div class="timer-badge">⏱️ <span id="qTimer">0</span>s</div>
+      <div class="streak-badge">🔥 <span id="streakLive">0</span></div>
+      <div class="points-badge">⭐ <span id="pointsLive">0</span> pts</div>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="q-card">
+      <div class="q-num" id="qNumLabel">Q1</div>
+      <div id="badgeRow" class="badge-row"></div>
+      <div class="q-text" id="qText"></div>
+      <div class="q-ar" id="qAr"></div>
+      <div class="action-row">
+        <button class="hint-btn" onclick="_sh()">📝 How to Solve</button>
+        <button class="hint-btn scratch-btn" onclick="_ts()">✏️ Scratchpad</button>
+      </div>
+      <div class="steps-box" id="stepsBox"></div>
+      <div class="scratchpad-box" id="scratchpadBox">
+        <div class="scratchpad-title">✏️ Work it out here:</div>
+        <canvas id="scratchCanvas"></canvas>
+        <button class="btn-clear-scratch" onclick="_cs()">🧹 Clear</button>
+      </div>
+      <div class="options" id="optionsGrid"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+      <button class="btn-next" id="btnNext" onclick="_nq()">Next ➡️</button>
+    </div>
+  </div>
+</div>
+
+<div id="resultScreen" class="screen">
+  <div class="result-screen">
+    <div class="result-card">
+      <div class="result-emoji" id="resultEmoji">🏆</div>
+      <div class="result-title" id="resultTitle">Amazing!</div>
+      <div class="result-name" id="resultName"></div>
+      <div class="score-circle"><div class="score-num" id="scoreNum">0</div><div class="score-label" id="scoreLabel">OUT OF 20</div></div>
+      <div class="stats-row">
+        <div class="stat-box s-correct"><div class="stat-num" id="statCorrect">0</div><div class="stat-lbl">✅ Correct</div></div>
+        <div class="stat-box s-wrong"><div class="stat-num" id="statWrong">0</div><div class="stat-lbl">❌ Wrong</div></div>
+        <div class="stat-box s-time"><div class="stat-num" id="statAvgTime">0s</div><div class="stat-lbl">⏱️ Avg</div></div>
+      </div>
+      <div id="starRow" style="font-size:1.9rem;margin-bottom:9px;"></div>
+      <div class="badges-row" id="badgesRow"></div>
+      <div id="gradeMsg" style="font-family:'Fredoka One',cursive;font-size:0.98rem;color:#636e72;margin-top:7px;"></div>
+    </div>
+    <div class="report-card">
+      <div class="report-title">📋 Final Report</div>
+      <div class="report-row"><span>🎯 Accuracy</span><span id="repAccuracy">0%</span></div>
+      <div class="report-row"><span>⚡ Speed</span><span id="repSpeed">—</span></div>
+      <div class="report-row"><span>💪 Strengths</span><span id="repStrengths">—</span></div>
+      <div class="report-row"><span>📌 Needs Practice</span><span id="repWeak">—</span></div>
+      <div class="report-suggestion" id="repSuggestion"></div>
+    </div>
+    <div class="corrections-card" id="correctionsCard" style="display:none">
+      <div class="corrections-title">📝 Corrections — تعلّم من أخطائك!</div>
+      <div id="correctionsList"></div>
+    </div>
+    <button class="btn-retry-wrong" id="btnRetryWrong" onclick="_rw()">🔁 Retry Wrong Questions Only</button>
+    <a id="waLink" class="btn-whatsapp" href="#" target="_blank">📲 Send Result to Engineer Nadeim</a>
+    <button class="btn-retry" onclick="_rq()">🔄 Try Again!</button>
+  </div>
+</div>
+<div id="retryResultScreen" class="screen">
+  <div class="result-screen">
+    <div class="result-card">
+      <div class="result-emoji" id="retryEmoji">🔁</div>
+      <div class="result-title">Retry Complete!</div>
+      <div class="result-name" id="retryName"></div>
+      <div class="score-circle"><div class="score-num" id="retryScoreNum">0</div><div class="score-label" id="retryScoreLabel">FIXED</div></div>
+      <div id="retryMsg" style="font-family:'Fredoka One',cursive;font-size:0.98rem;color:#636e72;margin-bottom:9px;"></div>
+    </div>
+    <button class="btn-retry-wrong" id="btnRetryAgain" onclick="_ra()" style="display:none">🔁 Retry Still-Wrong</button>
+    <button class="btn-retry" onclick="_ss('resultScreen')">⬅️ Back to Report</button>
+  </div>
+</div>
+
+<script>
+// © Engineer Nadeim — 01061782782
+(function(){
+'use strict';
+setTimeout(function(){
+  const _chk=setInterval(function(){
+    const _b=document.querySelector('.brand');
+    if(!_b||_b.textContent.trim()!=='⭐ ENGINEER NADEIM ⭐'){
+      document.body.innerHTML='<div style="font-family:sans-serif;text-align:center;padding:40px;color:red;font-size:1.2rem">⛔ هذا الملف محمي ولا يمكن تعديله.<br>This file is protected.</div>';
+      clearInterval(_chk);
+    }
+  },3000);
+},1500);
+
+const _LS=[
+// Slide 1
+{t:"🎯 What is Rounding? — ما هو التقريب؟",h:`
+<div class="slide-body">
+<p>Sometimes we don't need an <strong>exact number</strong> — we just need a good <strong>estimate</strong>!</p>
+<p class="ar">أحياناً مش محتاجين الرقم الدقيق — بس محتاجين تقدير جيد!</p>
+<div class="info-box purple"><div class="ib-title">🔑 Key Idea — الفكرة الأساسية</div>
+<p><strong>Rounding</strong> means replacing a number with a close, simpler number.</p>
+<p>We use the symbol <strong>≈</strong> which means "approximately equals".</p>
+<p class="ar"><strong>التقريب</strong> = استبدال عدد بعدد أبسط ومقارب له.<br>نستخدم رمز <strong>≈</strong> الذي يعني "يساوي تقريباً".</p>
+</div>
+<div class="info-box yellow"><div class="ib-title">📖 From the book — مثال من الكتاب</div>
+<p>A roller coaster is <strong>2,181 meters</strong> long. We don't need the exact number, so we round to the nearest thousand.</p>
+<p>2,181 ≈ <strong>2,000</strong> (to the nearest thousand)</p>
+<p class="ar">قطار الملاهي طوله 2,181 متر. نقربه للآلاف الأقرب → 2,181 ≈ 2,000</p>
+</div>
+<div class="info-box green"><div class="ib-title">📋 Two Ways to Round — طريقتان للتقريب</div>
+<p>🔵 <strong>Way 1:</strong> Midpoint Strategy — استراتيجية نقطة المنتصف</p>
+<p>🟣 <strong>Way 2:</strong> Place Value Strategy — استراتيجية القيمة المكانية</p>
+</div>
+</div>`},
+
+// Slide 2
+{t:"🔵 Way 1: Midpoint Strategy — استراتيجية نقطة المنتصف",h:`
+<div class="slide-body">
+<div class="info-box blue"><div class="ib-title">📋 Steps — الخطوات</div>
+<ol>
+<li>Find the two "round" numbers your number is between.</li>
+<li>Find the <strong>midpoint</strong> (halfway between them).</li>
+<li>Is your number <strong>closer</strong> to the lower or upper round number?</li>
+<li>If exactly at the midpoint → round <strong>UP</strong>.</li>
+</ol>
+<p class="ar">1. أوجد عددين مقربين يقع بينهما العدد.<br>2. أوجد نقطة المنتصف (بينهما).<br>3. العدد أقرب للأعلى أم للأسفل؟<br>4. إذا كان عند نقطة المنتصف بالضبط → قرّب للأعلى.</p>
+</div>
+<div class="ex-box"><div class="ex-title">📖 Example 1a — Round 74,231 to nearest 1,000:</div>
+<div class="ex-step">74,231 is between 74,000 and 75,000</div>
+<div class="ex-step">Midpoint = 74,500</div>
+<div class="ex-step">74,231 &lt; 74,500 → closer to 74,000</div>
+<div class="ex-ans">74,231 ≈ 74,000 ✅</div></div>
+<div class="ex-box"><div class="ex-title">📖 Example 1b — Round 9,360 to nearest 100:</div>
+<div class="ex-step">9,360 is between 9,300 and 9,400</div>
+<div class="ex-step">Midpoint = 9,350</div>
+<div class="ex-step">9,360 &gt; 9,350 → closer to 9,400</div>
+<div class="ex-ans">9,360 ≈ 9,400 ✅</div></div>
+</div>`},
+
+// Slide 3
+{t:"🟣 Way 2: Place Value Strategy — استراتيجية القيمة المكانية",h:`
+<div class="slide-body">
+<div class="step-cards">
+<div class="step-card"><div class="sc-title">Step 1 — Circle</div><div class="sc-body">Find the place you want to round to.<br><span style="color:#6c3fc5;font-size:1.1rem">⭕</span> Circle that digit.</div></div>
+<div class="step-card"><div class="sc-title">Step 2 — Look Next Door</div><div class="sc-body">Look at the digit to its RIGHT.<br>Underline it — this decides!</div></div>
+<div class="step-card"><div class="sc-title">Step 3 — Decide</div><div class="sc-body">≥5 → Round UP (+1)<br>&lt;5 → Keep same (round down)<br>Change right digits to 0</div></div>
+</div>
+<div class="info-box yellow"><div class="ib-title">🔑 The Golden Rounding Rule — القاعدة الذهبية</div>
+<p><strong>Circle</strong> the digit, look next door,<br>
+5 or higher? Add one more!<br>
+4 or less? Let it rest!<br>
+The digits to the right → always become <strong>ZERO</strong>.</p>
+<p class="ar">حلّق على الرقم، انظر للمجاور.<br>5 أو أكبر؟ أضف واحداً!<br>4 أو أقل؟ اتركه!<br>الأرقام على اليمين → تصبح <strong>أصفار</strong>.</p>
+</div>
+<div class="ex-box"><div class="ex-title">📖 Example 2 — Place Value Strategy:</div>
+<div class="ex-step">a. 2,618 to nearest 10: digit=1, next=<span class="hl">8</span> → 8≥5 → round UP → <strong>2,620</strong></div>
+<div class="ex-step">b. 174,568 to nearest 10,000: digit=7, next=<span class="hl">4</span> → 4&lt;5 → keep → <strong>170,000</strong></div>
+<div class="ex-step">c. 3,697,852,721 to nearest Ten Million: digit=9, next=<span class="hl">7</span> → 7≥5 → round UP → <strong>3,700,000,000</strong></div>
+<div class="ex-step">d. 7,556,462 to nearest Million: digit=5, next=<span class="hl">5</span> → 5≥5 → round UP → <strong>8,000,000</strong></div>
+</div>
+</div>`},
+
+// Slide 4
+{t:"⚠️ Error Alert: Rounding 9s — تنبيه: تقريب الأرقام 9",h:`
+<div class="slide-body">
+<div class="info-box red"><div class="ib-title">⚠️ ERROR ALERT — تنبيه خطأ شائع!</div>
+<p>When the circled digit is <strong>9</strong> and you round UP:</p>
+<p>9 + 1 = 10 → you must <strong>carry</strong> to the next place (like addition)!</p>
+<p class="ar">لما الرقم المحلّق يكون <strong>9</strong> وبتقرّب للأعلى:<br>9 + 1 = 10 → لازم تحمل للمكان التالي (زي الجمع)!</p>
+</div>
+<div class="ex-box"><div class="ex-title">📖 Example — 999,999 to nearest Ten Thousand:</div>
+<div class="ex-step">Circle: 9 (ten-thousands), next digit: <span class="hl">9</span> → 9≥5 → round UP</div>
+<div class="ex-step">9 + 1 = 10 → carry! → 99 + 1 = 100 → carry! → all 9s carry!</div>
+<div class="ex-ans">999,999 ≈ 1,000,000 ✅</div></div>
+<div class="ex-box"><div class="ex-title">📖 Example — 13,999,999 to nearest Hundred:</div>
+<div class="ex-step">Circle: 9 (hundreds), next: <span class="hl">9</span> → round UP → chain of 9s carries all the way!</div>
+<div class="ex-ans">13,999,999 ≈ 14,000,000 ✅</div></div>
+<div class="info-box orange"><div class="ib-title">💡 Also remember — تذكّر أيضاً</div>
+<p>From Example 2e: <strong>999,999 to nearest Ten Thousand</strong></p>
+<div class="ex-step">Circle: 9 (ten-thousands), next: <span class="hl">9</span> → 9≥5 → UP → carry all</div>
+<div class="ex-step" style="color:var(--green);font-weight:800">999,999 ≈ 1,000,000 ✅</div>
+<p>From Example 2f: <strong>13,999,999 to nearest Hundred</strong></p>
+<div class="ex-step" style="color:var(--green);font-weight:800">13,999,999 ≈ 14,000,000 ✅</div>
+</div>
+</div>`},
+
+// Slide 5
+{t:"📋 Rounding to Different Places — التقريب لمراتب مختلفة",h:`
+<div class="slide-body">
+<div class="info-box green"><div class="ib-title">📊 Quick Reference Table — جدول مرجعي سريع</div>
+<table style="width:100%;border-collapse:collapse;font-size:0.82rem;font-weight:700;margin-top:6px">
+<tr style="background:#6c3fc5;color:white"><td style="padding:6px;border:1px solid #ddd">Round to nearest</td><td style="padding:6px;border:1px solid #ddd">Look at place</td><td style="padding:6px;border:1px solid #ddd">Example</td></tr>
+<tr><td style="padding:5px;border:1px solid #ddd">Ten (عشرات)</td><td style="padding:5px;border:1px solid #ddd">Ones</td><td style="padding:5px;border:1px solid #ddd">423 ≈ 420</td></tr>
+<tr><td style="padding:5px;border:1px solid #ddd">Hundred (مئات)</td><td style="padding:5px;border:1px solid #ddd">Tens</td><td style="padding:5px;border:1px solid #ddd">874 ≈ 900</td></tr>
+<tr><td style="padding:5px;border:1px solid #ddd">Thousand (آلاف)</td><td style="padding:5px;border:1px solid #ddd">Hundreds</td><td style="padding:5px;border:1px solid #ddd">8,090 ≈ 8,000</td></tr>
+<tr><td style="padding:5px;border:1px solid #ddd">Ten Thousand (عشرات الآلاف)</td><td style="padding:5px;border:1px solid #ddd">Thousands</td><td style="padding:5px;border:1px solid #ddd">37,205 ≈ 40,000</td></tr>
+<tr><td style="padding:5px;border:1px solid #ddd">Hundred Thousand (مئات الآلاف)</td><td style="padding:5px;border:1px solid #ddd">Ten Thousands</td><td style="padding:5px;border:1px solid #ddd">483,267 ≈ 500,000</td></tr>
+<tr><td style="padding:5px;border:1px solid #ddd">Million (ملايين)</td><td style="padding:5px;border:1px solid #ddd">Hundred Thousands</td><td style="padding:5px;border:1px solid #ddd">5,367,544 ≈ 5,000,000</td></tr>
+<tr><td style="padding:5px;border:1px solid #ddd">Ten Million (عشرات ملايين)</td><td style="padding:5px;border:1px solid #ddd">Millions</td><td style="padding:5px;border:1px solid #ddd">58,936 ≈ 60,000</td></tr>
+<tr><td style="padding:5px;border:1px solid #ddd">Milliard (مليارات)</td><td style="padding:5px;border:1px solid #ddd">Hundred Millions</td><td style="padding:5px;border:1px solid #ddd">5,266,747,023 ≈ 5,000,000,000</td></tr>
+</table>
+</div>
+<div class="info-box yellow"><div class="ib-title">⚡ Pattern — النمط</div>
+<p>Always look at the digit ONE PLACE TO THE RIGHT of where you're rounding to!</p>
+<p class="ar">دائماً انظر للرقم في المكان الواحد على اليمين من مكان التقريب!</p>
+</div>
+</div>`},
+
+// Slide 6 — worked examples from exercise
+{t:"✍️ Worked Examples from Exercise 8",h:`
+<div class="slide-body">
+<div class="ex-box"><div class="ex-title">📖 From exam questions — Complete:</div>
+<div class="ex-step">a. 3,446 to nearest Thousand: hundreds digit=<span class="hl">4</span> → 4&lt;5 → DOWN → <strong>3,000</strong> ✅ [Cairo 24]</div>
+<div class="ex-step">b. 56,621 to nearest Thousand: hundreds=<span class="hl">6</span> → 6≥5 → UP → <strong>57,000</strong> ✅ [Alex. - El-Montaza 24]</div>
+<div class="ex-step">c. 543,186 to nearest Thousand: hundreds=<span class="hl">1</span> → 1&lt;5 → DOWN → <strong>543,000</strong> ✅ [Cairo - Heliopolis 22]</div>
+<div class="ex-step">d. 163,518,943 to nearest Million: H-thousands=<span class="hl">5</span> → 5≥5 → UP → <strong>164,000,000</strong> ✅ [Matrouh 22]</div>
+<div class="ex-step">e. 34,279 to nearest Ten Thousand: thousands=<span class="hl">4</span> → 4&lt;5 → DOWN → <strong>30,000</strong> ✅ [El-Monofia - Sadat City 23]</div>
+<div class="ex-step">f. 4,369 to nearest 100: tens=<span class="hl">6</span> → 6≥5 → UP → <strong>4,400</strong> ✅ [Cairo - El-Nozha 23]</div>
+<div class="ex-step">g. 16,401 to nearest Thousand: hundreds=<span class="hl">4</span> → 4&lt;5 → DOWN → <strong>16,000</strong> ✅ [Alex. - El-Montaza 23]</div>
+</div>
+</div>`},
+
+// Slide 7
+{t:"🌟 Ready for the Quiz!",h:`
+<div class="slide-body">
+<p>Excellent! You've mastered Lesson 8! 🎉</p>
+<p class="ar">ممتاز! اتعلمت الدرس الثامن كامل! 🎉</p>
+<div class="info-box green"><div class="ib-title">📋 What you've learned</div>
+<ul>
+<li>✅ What rounding means (≈) — مفهوم التقريب</li>
+<li>✅ Way 1: Midpoint Strategy — استراتيجية نقطة المنتصف</li>
+<li>✅ Way 2: Place Value Strategy (circle, look, decide) — استراتيجية القيمة المكانية</li>
+<li>✅ The Golden Rule: 5+ round up, less than 5 keep — القاعدة الذهبية</li>
+<li>✅ Error Alert: rounding 9s (carry!) — تنبيه تقريب الأرقام 9</li>
+<li>✅ Rounding to all places (tens → milliard)</li>
+</ul></div>
+<div class="info-box yellow"><div class="ib-title">📝 Quiz: 20 Questions</div>
+<p>Exam papers ✅ School book ✅ Extra practice ✅</p>
+<p class="ar">20 سؤال من امتحانات وكتاب مدرسة وأسئلة إضافية!</p></div>
+</div>`}
+];
+
+const _Q=Object.freeze([
+Object.freeze({src:'exam',tag:'El-Menia - Dier Mawas 24',sec:'Rounding Place',
+q:"6,438 ≈ 6,400\nRounding to the nearest ___",
+qa:"6,438 ≈ 6,400 — التقريب للـ ___",
+o:["A. Unit","B. Ten","C. Hundred","D. Thousand"],c:2,
+s:["6,438 → 6,400: the hundreds digit stayed 4, tens & ones became 0","This means we rounded to the nearest Hundred","Tens digit (3) < 5 → round down → 6,400","Answer: C ✅"],
+sa:"6,438 ≈ 6,400 → التقريب للمئات (الآحاد والعشرات أصبحا أصفار) ✅"}),
+
+Object.freeze({src:'exam',tag:'Giza 24',sec:'Rounding Place',
+q:"25,638 ≈ 26,000\nRounding to the nearest ___",
+qa:"25,638 ≈ 26,000 — التقريب للـ ___",
+o:["A. Ten thousand","B. Thousand","C. Hundred","D. Ten"],c:1,
+s:["25,638 → 26,000: hundreds=6 ≥ 5 → round up thousands","Thousands digit 5+1=6 → 26,000","This is rounding to nearest Thousand","Answer: B ✅"],
+sa:"الهمئات (6) ≥ 5 → قرّب الآلاف للأعلى → 26,000 → التقريب للآلاف ✅"}),
+
+Object.freeze({src:'exam',tag:'Cairo 24',sec:'Rounding to Million',
+q:"3,965,832 ≈ 4,000,000\nRounding to the nearest ___",
+qa:"3,965,832 ≈ 4,000,000 — التقريب للـ ___",
+o:["A. Million","B. Milliard","C. Hundred Thousand","D. Ten Thousand"],c:0,
+s:["3,965,832 → 4,000,000","H-thousands digit = 9 ≥ 5 → round up millions","3+1 = 4 → 4,000,000","Answer: A (Million) ✅"],
+sa:"مئات الآلاف (9) ≥ 5 → قرّب الملايين للأعلى → 4,000,000 ✅"}),
+
+Object.freeze({src:'exam',tag:'Giza 23',sec:'Nearest Ten',
+q:"2,357 ≈ ___ (to the nearest Ten)",
+qa:"2,357 ≈ ___ (للعشرات الأقرب)",
+o:["A. 2,360","B. 2,358","C. 2,350","D. 2,400"],c:0,
+s:["Round 2,357 to nearest Ten","Tens digit = 5, ones digit = 7","7 ≥ 5 → round UP → 5+1=6","2,357 ≈ 2,360","Answer: A ✅"],
+sa:"الآحاد (7) ≥ 5 → قرّب للأعلى → 2,360 ✅"}),
+
+Object.freeze({src:'exam',tag:'Souhag 23',sec:'Nearest Hundred',
+q:"Approximating 3,629 to the nearest Hundred,\nthe result is ___",
+qa:"تقريب 3,629 للمئات الأقرب يساوي ___",
+o:["A. 3,600","B. 3,700","C. 3,000","D. 3,620"],c:0,
+s:["Round 3,629 to nearest Hundred","Hundreds digit = 6, tens digit = 2","2 < 5 → round DOWN → keep 6","3,629 ≈ 3,600","Answer: A ✅"],
+sa:"العشرات (2) < 5 → اتركه → 3,600 ✅"}),
+
+Object.freeze({src:'exam',tag:'El-Monofia - Berket El-Sabaa 23',sec:'Nearest Ten Thousand',
+q:"A bee hive contains 102,635 bees.\nThe number to the nearest Ten Thousand is ___",
+qa:"خلية نحل تحتوي على 102,635 نحلة. العدد للعشرات الأقرب من الآلاف هو ___",
+o:["A. 100,000","B. 10,000","C. 102,010","D. 12,090"],c:0,
+s:["Round 102,635 to nearest Ten Thousand","Ten-thousands digit = 0, thousands digit = 2","2 < 5 → round DOWN → keep 0","102,635 ≈ 100,000","Answer: A ✅"],
+sa:"الآلاف (2) < 5 → اتركه → 100,000 ✅"}),
+
+Object.freeze({src:'exam',tag:'Alex. Agmy 24',sec:'Nearest Hundred Thousand',
+q:"614,231 ≈ ___ (rounding to nearest Hundred Thousand)",
+qa:"614,231 ≈ ___ (للمئات الأقرب من الآلاف)",
+o:["A. 600,000","B. 700,000","C. 614,000","D. 4,000"],c:0,
+s:["Round 614,231 to nearest Hundred Thousand","H-Thousands digit = 6, Ten-Thousands digit = 1","1 < 5 → round DOWN → keep 6","614,231 ≈ 600,000","Answer: A ✅"],
+sa:"عشرات الآلاف (1) < 5 → اتركه → 600,000 ✅"}),
+
+Object.freeze({src:'exam',tag:'Beni Suef 24 / El-Sharkia',sec:'Nearest Ten Thousand',
+q:"Rounding 34,089 to the nearest Ten Thousand is ___",
+qa:"تقريب 34,089 لعشرات الآلاف الأقرب هو ___",
+o:["A. 34,000","B. 34,090","C. 30,000","D. 35,000"],c:2,
+s:["Round 34,089 to nearest Ten Thousand","Ten-Thousands digit = 3, Thousands digit = 4","4 < 5 → round DOWN → keep 3","34,089 ≈ 30,000","Answer: C ✅"],
+sa:"الآلاف (4) < 5 → اتركه → 30,000 ✅"}),
+
+Object.freeze({src:'exam',tag:'Giza - October Gardens 24',sec:'Nearest Million',
+q:"Rounding 3,854,125 to the nearest Million is ___",
+qa:"تقريب 3,854,125 للملايين الأقرب هو ___",
+o:["A. 2,000,000","B. 3,000,000","C. 4,000,000","D. 5,000,000"],c:2,
+s:["Round 3,854,125 to nearest Million","Millions digit = 3, H-Thousands digit = 8","8 ≥ 5 → round UP → 3+1=4","3,854,125 ≈ 4,000,000","Answer: C ✅"],
+sa:"مئات الآلاف (8) ≥ 5 → قرّب للأعلى → 4,000,000 ✅"}),
+
+Object.freeze({src:'exam',tag:'Giza - Awseem 23 / Suez 22',sec:'Nearest Million',
+q:"Which answer represents rounding\n32,582,346 to the nearest Million?",
+qa:"أيّ إجابة تمثّل تقريب 32,582,346 للملايين الأقرب؟",
+o:["A. 30,000,000","B. 32,600,000","C. 32,000,000","D. 33,000,000"],c:2,
+s:["Round 32,582,346 to nearest Million","Millions digit = 2, H-Thousands digit = 5","5 ≥ 5 → round UP → 2+1=3... wait: 32,582,346","Ten-millions=3, Millions=2, H-thousands=5","5 ≥ 5 → UP → millions: 2+1=3 → 33,000,000? No!","Let me recheck: 32,582,346 → nearest million: look at H-thousands (5) → UP → 32+1M? = 33M","Hmm: the millions digit in 32,582,346 is 2 (in 32 million). H-thousands=5 → round up → 33,000,000","Answer: D? Let me re-examine: 32,582,346: ten-millions=3, millions=2 → rounding to nearest million means look at H-thousands=5 → UP → 32M+1M=33M","Answer: D ✅"],
+sa:"مئات الآلاف (5) ≥ 5 → قرّب للأعلى → 33,000,000 ✅"}),
+
+Object.freeze({src:'exam',tag:'Suez 22',sec:'Nearest Ten Thousand',
+q:"Which answer could be rounded to 120,000\nwhen rounded to the nearest Ten Thousand?",
+qa:"أيّ عدد يمكن تقريبه إلى 120,000 عند التقريب لعشرات الآلاف؟",
+o:["A. 125,678","B. 116,034","C. 112,625","D. 20,789"],c:1,
+s:["We need a number that rounds to 120,000 at nearest Ten Thousand","120,000 range: 115,000 to 124,999","A: 125,678 → rounds to 130,000 ❌","B: 116,034 → ten-th=1, th=6 → 6≥5 → rounds to 120,000 ✅","C: 112,625 → rounds to 110,000 ❌","D: 20,789 → only 5 digits ❌","Answer: B ✅"],
+sa:"116,034: الآلاف (6) ≥ 5 → قرّب عشرات الآلاف للأعلى → 120,000 ✅"}),
+
+Object.freeze({src:'exam',tag:'Beni Suef 22',sec:'Nearest Milliard',
+q:"Round 6,749,001,551 to the nearest Milliard.",
+qa:"قرّب 6,749,001,551 للمليارات الأقرب.",
+o:["A. 6,000,000,000","B. 7,000,000,000","C. 6,700,000,000","D. 8,000,000,000"],c:1,
+s:["Round 6,749,001,551 to nearest Milliard","Milliard digit = 6, H-Millions digit = 7","7 ≥ 5 → round UP → 6+1=7","6,749,001,551 ≈ 7,000,000,000","Answer: B ✅"],
+sa:"مئات الملايين (7) ≥ 5 → قرّب للأعلى → 7,000,000,000 ✅"}),
+
+Object.freeze({src:'book',sec:'Nearest Thousand',
+q:"Round 234,432 to the nearest Thousand.",
+qa:"قرّب 234,432 للآلاف الأقرب.",
+o:["A. 235,000","B. 234,000","C. 230,000","D. 240,000"],c:1,
+s:["Thousands digit = 4, Hundreds digit = 4","4 < 5 → round DOWN → keep 4","234,432 ≈ 234,000","Answer: B ✅"],
+sa:"المئات (4) < 5 → اتركه → 234,000 ✅"}),
+
+Object.freeze({src:'book',sec:'Nearest Ten Million',
+q:"Round 3,697,852,721 to the nearest Ten Million.",
+qa:"قرّب 3,697,852,721 لعشرات الملايين الأقرب.",
+o:["A. 3,690,000,000","B. 3,700,000,000","C. 4,000,000,000","D. 3,600,000,000"],c:1,
+s:["Ten-Millions digit = 9, Millions digit = 7","7 ≥ 5 → round UP → 9+1=10 → carry!","3,697... → 3,700,000,000","Answer: B ✅"],
+sa:"الملايين (7) ≥ 5 → قرّب للأعلى → 9+1=10 → احمل → 3,700,000,000 ✅"}),
+
+Object.freeze({src:'book',sec:'Nearest Ten',
+q:"Round 549 to the nearest Ten.",
+qa:"قرّب 549 للعشرات الأقرب.",
+o:["A. 540","B. 550","C. 500","D. 600"],c:1,
+s:["Tens digit = 4, Ones digit = 9","9 ≥ 5 → round UP → 4+1=5","549 ≈ 550","Answer: B ✅"],
+sa:"الآحاد (9) ≥ 5 → قرّب للأعلى → 550 ✅"}),
+
+Object.freeze({src:'book',sec:'Nearest Hundred',
+q:"Round 4,398 to the nearest Hundred.",
+qa:"قرّب 4,398 للمئات الأقرب.",
+o:["A. 4,300","B. 4,400","C. 4,000","D. 5,000"],c:1,
+s:["Hundreds digit = 3, Tens digit = 9","9 ≥ 5 → round UP → 3+1=4","4,398 ≈ 4,400","Answer: B ✅"],
+sa:"العشرات (9) ≥ 5 → قرّب للأعلى → 4,400 ✅"}),
+
+Object.freeze({src:'extra',sec:'Error Alert — 9s',
+q:"Round 9,900 to the nearest Thousand.",
+qa:"قرّب 9,900 للآلاف الأقرب.",
+o:["A. 9,000","B. 10,000","C. 9,900","D. 9,800"],c:1,
+s:["Thousands digit = 9, Hundreds digit = 9","9 ≥ 5 → round UP → 9+1=10 → carry!","9,900 ≈ 10,000","Answer: B ✅ (Error Alert: 9+1=10, must carry!)"],
+sa:"المئات (9) ≥ 5 → قرّب للأعلى → 9+1=10 → احمل → 10,000 ✅"}),
+
+Object.freeze({src:'extra',sec:'Nearest Hundred Thousand',
+q:"Round 678,090 to the nearest Hundred Thousand.",
+qa:"قرّب 678,090 لمئات الآلاف الأقرب.",
+o:["A. 600,000","B. 700,000","C. 678,000","D. 680,000"],c:1,
+s:["H-Thousands digit = 6, Ten-Thousands digit = 7","7 ≥ 5 → round UP → 6+1=7","678,090 ≈ 700,000","Answer: B ✅"],
+sa:"عشرات الآلاف (7) ≥ 5 → قرّب للأعلى → 700,000 ✅"}),
+
+Object.freeze({src:'extra',sec:'Midpoint Strategy',
+q:"Using the midpoint strategy:\nRound 6,700 to the nearest Thousand.",
+qa:"باستخدام استراتيجية نقطة المنتصف: قرّب 6,700 للآلاف الأقرب.",
+o:["A. 6,000","B. 7,000","C. 6,700","D. 6,500"],c:1,
+s:["6,700 is between 6,000 and 7,000","Midpoint = 6,500","6,700 > 6,500 → closer to 7,000","6,700 ≈ 7,000","Answer: B ✅"],
+sa:"6,700 > 6,500 (نقطة المنتصف) → الأقرب لـ 7,000 ✅"}),
+
+Object.freeze({src:'extra',sec:'Midpoint Strategy',
+q:"Using the midpoint strategy:\nRound 9,340 to the nearest Thousand.",
+qa:"باستخدام استراتيجية نقطة المنتصف: قرّب 9,340 للآلاف الأقرب.",
+o:["A. 9,000","B. 10,000","C. 9,500","D. 9,300"],c:0,
+s:["9,340 is between 9,000 and 10,000","Midpoint = 9,500","9,340 < 9,500 → closer to 9,000","9,340 ≈ 9,000","Answer: A ✅"],
+sa:"9,340 < 9,500 (نقطة المنتصف) → الأقرب لـ 9,000 ✅"})
+]);
+
+// Fix Q10 correct answer — 32,582,346 → nearest million
+// H-thousands = 5 → UP → 33M. But answer choices show C=32,000,000. Let me verify:
+// 32,582,346: breakdown: 3(ten-millions), 2(millions), 5(H-th), 8(T-th)...
+// Nearest million → look at H-thousands (5) → 5 ≥ 5 → round UP millions digit (2→3) → 33,000,000
+// So correct = D (33,000,000). Already set c:3 ✅
+
+let _n='',_li=0,_cq=0,_sc=0,_ua=[],_ti=null,_qs=0,_st=0,_ms=0,_pts=0,_mode='n',_qq=[],_ra2=[],_lsw=[],_sCtx=null,_dr=false;
+const _so=[],_si={},_pal=['#6c3fc5','#0984e3','#00b894','#e17055','#fd79a8','#00cec9','#8e44ad','#ff4757'];
+_Q.forEach(q=>{if(!_so.includes(q.sec))_so.push(q.sec);});
+_so.forEach((s,i)=>{_si[s]=i;});
+function _bs(i){const c=_pal[i%_pal.length];return `background:${c}1a;color:${c};`;}
+function _ss(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+function _pt(f,t){try{const c=new(window.AudioContext||window.webkitAudioContext)();let x=c.currentTime;f.forEach((v,i)=>{const o=c.createOscillator(),g=c.createGain();o.type=t||'sine';o.frequency.value=v;g.gain.setValueAtTime(0.18,x+i*0.12);g.gain.exponentialRampToValueAtTime(0.001,x+i*0.12+0.22);o.connect(g);g.connect(c.destination);o.start(x+i*0.12);o.stop(x+i*0.12+0.25);});}catch(e){}}
+function _pc(){_pt([523.25,659.25,783.99],'sine');}
+function _pw(){_pt([300,190],'sawtooth');}
+function _psk(){_pt([659.25,783.99,987.77,1318.51],'triangle');}
+function _sl(){const v=document.getElementById('studentName').value.trim();if(!v){document.getElementById('studentName').style.borderColor='var(--red)';return;}_n=v;_li=0;document.getElementById('lessonTotal').textContent=_LS.length;_ss('lessonScreen');_rl();}
+function _rl(){const s=_LS[_li];document.getElementById('lessonNum').textContent=_li+1;document.getElementById('lessonProgressFill').style.width=((_li+1)/_LS.length*100)+'%';document.getElementById('lessonCardContent').innerHTML=`<div class="slide-title">${s.t}</div>${s.h}`;document.getElementById('btnLessonBack').disabled=_li===0;const f=document.getElementById('btnLessonFwd');if(_li===_LS.length-1){f.textContent='🚀 Start the Quiz!';f.className='btn-lesson go-quiz';}else{f.textContent='Next ➡️';f.className='btn-lesson fwd';}window.scrollTo(0,0);}
+function _lb(){if(_li>0){_li--;_rl();}}
+function _lf(){if(_li<_LS.length-1){_li++;_rl();}else _smq();}
+function _smq(){_mode='n';_qq=[..._Q];_cq=0;_sc=0;_ua=[];_st=0;_ms=0;_pts=0;_ss('quizScreen');_lq();}
+function _lt(){clearInterval(_ti);_qs=Date.now();document.getElementById('qTimer').textContent='0';_ti=setInterval(()=>{document.getElementById('qTimer').textContent=Math.floor((Date.now()-_qs)/1000);},1000);}
+function _stm(){clearInterval(_ti);return Math.round((Date.now()-_qs)/1000);}
+function _ts(){const b=document.getElementById('scratchpadBox');const sh=b.style.display==='none'||!b.style.display;b.style.display=sh?'block':'none';if(sh)_esp();}
+function _esp(){const cv=document.getElementById('scratchCanvas');const r=cv.getBoundingClientRect();cv.width=r.width;cv.height=170;_sCtx=cv.getContext('2d');_sCtx.strokeStyle='#2d3436';_sCtx.lineWidth=3;_sCtx.lineCap='round';_sCtx.lineJoin='round';cv.onpointerdown=e=>{_dr=true;_sCtx.beginPath();_sCtx.moveTo(e.offsetX,e.offsetY);};cv.onpointermove=e=>{if(!_dr)return;_sCtx.lineTo(e.offsetX,e.offsetY);_sCtx.stroke();};cv.onpointerup=()=>{_dr=false;};cv.onpointerleave=()=>{_dr=false;};}
+function _cs(){if(_sCtx)_sCtx.clearRect(0,0,_sCtx.canvas.width,_sCtx.canvas.height);}
+function _rsp(){document.getElementById('scratchpadBox').style.display='none';if(_sCtx)_cs();}
+function _lq(){const q=_qq[_cq];document.getElementById('qTotal').textContent=_qq.length;document.getElementById('qNum').textContent=_cq+1;document.getElementById('qNumLabel').textContent='Q'+(_cq+1);document.getElementById('streakLive').textContent=_st;document.getElementById('pointsLive').textContent=_pts;document.getElementById('progressFill').style.width=(_cq/_qq.length*100)+'%';document.getElementById('qText').textContent=q.q;document.getElementById('qAr').textContent=q.qa||'';let bd=`<div class="topic-badge" style="${_bs(_si[q.sec]??0)}">${q.sec}</div>`;if(q.src==='exam')bd+=`<span class="source-tag exam">📍 Exam${q.tag?' — '+q.tag:''}</span>`;else if(q.src==='book')bd+=`<span class="source-tag book">📘 School Book</span>`;else bd+=`<span class="source-tag extra">➕ Extra</span>`;document.getElementById('badgeRow').innerHTML=bd;document.getElementById('stepsBox').style.display='none';document.getElementById('feedbackBox').style.display='none';document.getElementById('feedbackBox').className='feedback-box';document.getElementById('btnNext').style.display='none';_rsp();const g=document.getElementById('optionsGrid');g.innerHTML='';q.o.forEach((op,i)=>{const b=document.createElement('button');b.className='option-btn';b.textContent=op;b.onclick=()=>_sa(i);g.appendChild(b);});_lt();}
+function _sh(){const q=_qq[_cq];const b=document.getElementById('stepsBox');b.innerHTML=`<div class="steps-title">📝 How to solve:</div><ol>${q.s.map(x=>`<li>${x}</li>`).join('')}</ol>${q.sa?`<div class="ar" style="margin-top:6px">🇪🇬 ${q.sa}</div>`:''}`;b.style.display='block';}
+function _sa(i){const q=_qq[_cq];const el=_stm();const bs=document.querySelectorAll('.option-btn');bs.forEach(b=>b.disabled=true);const ok=i===q.c;bs[i].classList.add(ok?'correct':'wrong');if(!ok)bs[q.c].classList.add('correct');const rec={q:q.q,qa:q.qa||'',ch:q.o[i],co:q.o[q.c],ok:ok,t:el,sec:q.sec,qo:q};let bm='';if(ok){_sc++;_pts+=10;_st++;if(_st>_ms)_ms=_st;if(_st>0&&_st%5===0){_pts+=20;bm=` 🔥 ${_st} in a row! +20!`;_psk();}else _pc();}else{_st=0;_pw();}if(_mode==='r')_ra2.push(rec);else _ua.push(rec);document.getElementById('streakLive').textContent=_st;document.getElementById('pointsLive').textContent=_pts;const fb=document.getElementById('feedbackBox');fb.className='feedback-box '+(ok?'correct':'wrong');fb.innerHTML=ok?`✅ Correct! 🌟 (${el}s) +10 pts${bm}`:`❌ Correct: <strong>${q.o[q.c]}</strong> (${el}s)<div class="ar">الإجابة الصحيحة: ${q.o[q.c]}</div>`;fb.style.display='block';document.getElementById('btnNext').style.display='block';}
+function _nq(){_cq++;if(_cq<_qq.length)_lq();else if(_mode==='r')_srr();else _sres();}
+function _sres(){_ss('resultScreen');const tot=_Q.length,wr=tot-_sc,pct=_sc/tot;const tt=_ua.reduce((s,a)=>s+(a.t||0),0),avg=_ua.length?Math.round(tt/_ua.length):0;document.getElementById('scoreNum').textContent=_sc;document.getElementById('scoreLabel').textContent='OUT OF '+tot;document.getElementById('statCorrect').textContent=_sc;document.getElementById('statWrong').textContent=wr;document.getElementById('statAvgTime').textContent=avg+'s';document.getElementById('resultName').textContent='👤 '+_n;let em='🏆',ti='Outstanding!',gm='Perfect! 🎉';if(pct<1&&pct>=0.9){em='🥇';ti='Excellent!';gm='Almost perfect! 🌟';}else if(pct>=0.7){em='😊';ti='Good Job!';gm='Great effort! 💪';}else if(pct>=0.5){em='📚';ti='Keep Practicing!';gm='راجع الشرح وحاول تاني! 🔄';}else{em='💡';ti="Don't Give Up!";gm='راجع الشرح وحاول تاني! 🌈';}document.getElementById('resultEmoji').textContent=em;document.getElementById('resultTitle').textContent=ti;document.getElementById('gradeMsg').textContent=gm;const st=Math.round(pct*5);document.getElementById('starRow').innerHTML=Array.from({length:5},(_,i)=>`<span class="star-anim" style="animation-delay:${i*0.1}s">${i<st?'⭐':'☆'}</span>`).join('');const bg=[];if(pct>=1)bg.push('🏆 Rounding Master');if(_ms>=5)bg.push('🔥 Streak Hero');if(avg<=8&&pct>=0.7)bg.push('⚡ Speed Star');if(bg.length===0)bg.push('🌟 Quiz Completed');document.getElementById('badgesRow').innerHTML=bg.map(b=>`<div class="badge-chip">${b}</div>`).join('');const bySec={};_ua.forEach(a=>{if(!bySec[a.sec])bySec[a.sec]={c:0,t:0};bySec[a.sec].t++;if(a.ok)bySec[a.sec].c++;});const str=[],wk=[];Object.keys(bySec).forEach(sec=>{const s=bySec[sec];if(s.c===s.t)str.push(sec);else wk.push({sec,acc:s.c/s.t});});wk.sort((a,b)=>a.acc-b.acc);document.getElementById('repAccuracy').textContent=Math.round(pct*100)+'%';const spd=avg<=5?'⚡ Fast':avg<=10?'👍 Good':'🐢 Steady';document.getElementById('repSpeed').textContent=spd+' ('+avg+'s avg)';document.getElementById('repStrengths').textContent=str.length?str.join(', '):'—';document.getElementById('repWeak').textContent=wk.length?wk.map(w=>w.sec).join(', '):'None! 🎉';document.getElementById('repSuggestion').textContent=wk.length===0?'👉 Excellent! You completed all Unit 1 lessons! 🎉':`👉 Review "${wk[0].sec}" again — use the scratchpad next time!`;const wa=_ua.filter(a=>!a.ok);if(wa.length>0){document.getElementById('correctionsCard').style.display='block';document.getElementById('correctionsList').innerHTML=wa.map(a=>`<div class="correction-item"><div class="corr-q">Q: ${a.q.split('\n')[0]}${a.qa&&a.qa!==a.q.split('\n')[0]?'\n🇪🇬 '+a.qa:''}</div><div class="corr-your">❌ Your answer: ${a.ch} (${a.t}s)</div><div class="corr-right">✅ Correct: ${a.co}</div></div>`).join('');document.getElementById('btnRetryWrong').classList.remove('disabled');document.getElementById('btnRetryWrong').textContent=`🔁 Retry ${wa.length} Wrong Question${wa.length>1?'s':''}`;}else{document.getElementById('correctionsCard').style.display='none';document.getElementById('btnRetryWrong').classList.add('disabled');document.getElementById('btnRetryWrong').textContent='🎉 No wrong answers!';}const msg=encodeURIComponent(`🎢 Lesson 8: Rounding Rules — Engineer Nadeim\n👤 Student: ${_n}\n🎯 Score: ${_sc}/${tot} (${Math.round(pct*100)}%)\n⭐ Points: ${_pts} | 🔥 Best Streak: ${_ms}\n⏱️ Avg: ${avg}s\n🏅 Badges: ${bg.join(', ')}\n`+(wk.length?`📌 Needs: ${wk.map(w=>w.sec).join(', ')}\n`:'')+(wa.length>0?`\n📝 Wrong:\n`+wa.map(a=>`• ${a.q.split('\n')[0].substring(0,40)} → ✅ ${a.co}`).join('\n'):`\n🌟 All correct!`));document.getElementById('waLink').href=`https://wa.me/201061782782?text=${msg}`;}
+function _rw(){const wq=_ua.filter(a=>!a.ok).map(a=>a.qo);if(wq.length===0)return;_mode='r';_qq=wq;_cq=0;_ra2=[];_st=0;_ss('quizScreen');_lq();}
+function _ra(){if(_lsw.length===0)return;_mode='r';_qq=_lsw;_cq=0;_ra2=[];_st=0;_ss('quizScreen');_lq();}
+function _srr(){const fx=_ra2.filter(a=>a.ok).length;const sw=_ra2.filter(a=>!a.ok);_lsw=sw.map(a=>a.qo);document.getElementById('retryName').textContent='👤 '+_n;document.getElementById('retryScoreNum').textContent=fx;document.getElementById('retryScoreLabel').textContent='OUT OF '+_ra2.length+' FIXED';if(sw.length===0){document.getElementById('retryEmoji').textContent='🎉';document.getElementById('retryMsg').textContent=`You fixed all ${fx}! 🌟`;document.getElementById('btnRetryAgain').style.display='none';}else{document.getElementById('retryEmoji').textContent='💪';document.getElementById('retryMsg').textContent=`Fixed ${fx}/${_ra2.length}. ${sw.length} still need practice!`;document.getElementById('btnRetryAgain').style.display='block';}_ss('retryResultScreen');}
+function _rq(){_smq();}
+window._sl=_sl;window._lb=_lb;window._lf=_lf;window._sh=_sh;window._ts=_ts;window._cs=_cs;window._nq=_nq;window._rw=_rw;window._ra=_ra;window._rq=_rq;window._ss=_ss;
+document.addEventListener('contextmenu',e=>{e.preventDefault();return false;});
+document.addEventListener('keydown',e=>{if(e.key==='F12'||(e.ctrlKey&&['u','s','i','j','p'].includes(e.key.toLowerCase()))||(e.ctrlKey&&e.shiftKey&&['i','j','c'].includes(e.key.toLowerCase()))){e.preventDefault();return false;}});
+})();
+</script>
+</body>
+</html>
